@@ -579,6 +579,7 @@ export default function AdminDashboard() {
           isOpen={true}
           onClose={() => setSelectedBooking(null)}
           title={`Reservation Operations • Booking #${selectedBooking.id}`}
+          dark={true}
         >
           <div className="space-y-5 text-slate-200 text-xs">
             {/* Top Guest & Reservation Summary */}
@@ -736,20 +737,20 @@ export default function AdminDashboard() {
 
                 {/* Verification Trigger (When Document = Pending) */}
                 {selectedBooking.documentStatus === 'Pending' && (
-                  <div className="bg-amber-950/40 border border-amber-800/60 p-3.5 rounded-xl space-y-2">
-                    <div className="flex items-center gap-2 text-amber-300 font-bold">
-                      <Clock className="w-4 h-4" />
+                  <div className="bg-slate-950 border border-amber-500/40 p-3.5 rounded-xl space-y-2.5 shadow-sm">
+                    <div className="flex items-center gap-2 text-amber-300 font-bold text-xs">
+                      <Clock className="w-4 h-4 text-amber-400 shrink-0" />
                       <span>ID Document Uploaded — Pending Verification</span>
                     </div>
-                    <p className="text-slate-400 text-[11px]">
-                      Document Type: <strong>{selectedBooking.documentType || documentType}</strong> (Ref ID: #
+                    <p className="text-slate-300 text-xs">
+                      Document Type: <strong className="text-white">{selectedBooking.documentType || documentType}</strong> (Ref ID: #
                       {selectedBooking.documentId || 101})
                     </p>
                     <button
                       type="button"
                       onClick={handleVerifyDocument}
                       disabled={verifyingDoc}
-                      className="w-full bg-indigo-600 hover:bg-indigo-500 text-white font-bold py-2 px-3 rounded-lg text-xs flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+                      className="w-full bg-indigo-600 hover:bg-indigo-500 text-white font-bold py-2 px-3 rounded-lg text-xs flex items-center justify-center gap-1.5 transition-colors cursor-pointer shadow"
                     >
                       <CheckCircle2 className="w-3.5 h-3.5" />
                       <span>
@@ -809,21 +810,24 @@ export default function AdminDashboard() {
 
             {/* STAGE: ACTIVE STAY & CHECK-OUT ACTION */}
             {selectedBooking.status === 'CheckedIn' && (
-              <div className="bg-emerald-950/30 p-4 rounded-xl border border-emerald-800/60 space-y-3">
+              <div className="bg-slate-900 p-4 rounded-xl border border-slate-800 space-y-3.5 shadow-sm">
                 <div className="flex items-center justify-between">
-                  <span className="font-bold text-emerald-400 text-xs uppercase tracking-wider">
+                  <span className="font-bold text-emerald-400 text-xs uppercase tracking-wider flex items-center gap-2">
+                    <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
                     Guest In Residence (Checked-In)
                   </span>
-                  <span className="text-[11px] text-slate-400 font-mono">Room #{selectedBooking.roomId}</span>
+                  <span className="text-[11px] text-slate-300 font-mono bg-slate-950 px-2.5 py-0.5 rounded border border-slate-800">
+                    Room #{selectedBooking.roomId}
+                  </span>
                 </div>
-                <p className="text-slate-300 text-[11px]">
-                  The guest is currently staying in <strong>{selectedBooking.roomName}</strong>. When the stay concludes, process departure checkout.
+                <p className="text-slate-300 text-xs leading-relaxed">
+                  The guest is currently staying in <strong className="text-white">{selectedBooking.roomName}</strong>. When the stay concludes, process departure checkout.
                 </p>
                 <button
                   type="button"
                   onClick={() => handleCheckOutGuest(selectedBooking.id)}
                   disabled={checkingOut}
-                  className="w-full bg-amber-600 hover:bg-amber-500 text-white font-bold py-2.5 px-4 rounded-xl text-xs flex items-center justify-center gap-2 cursor-pointer transition-colors shadow"
+                  className="w-full bg-amber-600 hover:bg-amber-500 text-white font-bold py-2.5 px-4 rounded-xl text-xs flex items-center justify-center gap-2 cursor-pointer transition-colors shadow-lg shadow-amber-950/40"
                 >
                   <LogOut className="w-4 h-4" />
                   <span>

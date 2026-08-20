@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react';
 import { X } from 'lucide-react';
 
-export default function Modal({ isOpen, onClose, title, children }) {
+export default function Modal({ isOpen, onClose, title, children, dark = false }) {
   useEffect(() => {
     const handleKeyDown = (e) => {
       if (e.key === 'Escape') onClose();
@@ -19,14 +19,32 @@ export default function Modal({ isOpen, onClose, title, children }) {
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-fade-in">
-      <div className="bg-white w-full max-w-2xl rounded-2xl shadow-2xl border border-amber-200/50 overflow-hidden transform transition-all">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm animate-fade-in">
+      <div
+        className={`w-full max-w-2xl rounded-2xl shadow-2xl overflow-hidden transform transition-all border ${
+          dark
+            ? 'bg-slate-950 border-slate-800 text-slate-100'
+            : 'bg-white border-amber-200/50 text-slate-900'
+        }`}
+      >
         {/* Modal Header */}
-        <div className="bg-[#0A282D] text-white px-6 py-4 flex items-center justify-between border-b border-[#D4AF37]/30">
-          <h3 className="text-xl font-serif text-[#D4AF37] font-semibold">{title}</h3>
+        <div
+          className={`px-6 py-4 flex items-center justify-between border-b ${
+            dark
+              ? 'bg-slate-900 border-slate-800'
+              : 'bg-[#0A282D] border-[#D4AF37]/30'
+          }`}
+        >
+          <h3
+            className={`text-base font-bold ${
+              dark ? 'text-white' : 'text-[#D4AF37] font-serif text-xl font-semibold'
+            }`}
+          >
+            {title}
+          </h3>
           <button
             onClick={onClose}
-            className="text-white/70 hover:text-white hover:bg-white/10 p-1.5 rounded-full transition-colors"
+            className="text-slate-400 hover:text-white hover:bg-slate-800 p-1.5 rounded-full transition-colors cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
@@ -38,3 +56,4 @@ export default function Modal({ isOpen, onClose, title, children }) {
     </div>
   );
 }
+
